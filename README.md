@@ -88,3 +88,7 @@ Projet réalisé dans le cadre du TP de Java.
 ## Diagramme de classes
 
 ![Diagramme UML Java](docs/UML%20JAVA.png)
+
+## Note sur l’utilisation de l’IA
+
+J’ai utilisé une IA pour m’aider à créer la classe multijoueur.
