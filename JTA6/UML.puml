@@ -1,0 +1,141 @@
+@startuml
+title JTA 6 - Slice City
+
+class Main {
+  +main(args : String[]) : void
+}
+
+class Game {
+  -clavier : Scanner
+  -hasard : Random
+  -brandon : Character
+  -maria : Character
+  -active : Character
+  -inventory : Inventory
+  -shop : Shop
+  +Game(clavier : Scanner)
+  +start() : void
+  -equip() : void
+  -explore() : void
+  -fight(enemy : Enemy) : void
+  -switchPlayer() : void
+  -multiplayer() : void
+  -readNumber() : int
+}
+
+class Character {
+  -name : String
+  -life : int
+  -attack : int
+  -defense : int
+  -skill : int
+  -weapon : Weapon
+  -vest : Vest
+  +Character(name : String)
+  +getName() : String
+  +getLife() : int
+  +getAttack() : int
+  +getDefense() : int
+  +getSkill() : int
+  +isAlive() : boolean
+  +loseLife(points : int) : void
+  +heal(points : int) : void
+  +addSkill() : void
+  +equipWeapon(weapon : Weapon) : void
+  +equipVest(vest : Vest) : void
+  +show() : void
+}
+
+class Enemy {
+  -name : String
+  -life : int
+  -attack : int
+  +Enemy(name : String, life : int, attack : int)
+  +getName() : String
+  +getLife() : int
+  +getAttack() : int
+  +loseLife(points : int) : void
+}
+
+class Inventory {
+  -items : ArrayList<Item>
+  -money : int
+  -medicine : int
+  -cars : int
+  +getMoney() : int
+  +getMedicine() : int
+  +getCars() : int
+  +addMoney(amount : int) : void
+  +buy(item : Item) : boolean
+  +addItem(item : Item) : void
+  +addMedicine() : void
+  +useMedicine(player : Character) : boolean
+  +addCar() : void
+  +hasCar() : boolean
+  +buyCar() : boolean
+  +show() : void
+  +getItem(number : int) : Item
+  +removeItem(item : Item) : void
+  +sellCollectible() : boolean
+}
+
+class Shop {
+  +enter(clavier : Scanner, inventory : Inventory) : void
+}
+
+class Item {
+  #name : String
+  #price : int
+  +Item(name : String, price : int)
+  +getName() : String
+  +getPrice() : int
+  +equipTo(character : Character) : boolean
+}
+
+class Weapon {
+  -power : int
+  +Weapon(name : String, price : int, power : int)
+  +getPower() : int
+}
+
+class Vest {
+  -protection : int
+  +Vest(name : String, price : int, protection : int)
+  +getProtection() : int
+}
+
+class Collectible {
+  -value : int
+  +Collectible(name : String, price : int, value : int)
+  +getValue() : int
+}
+
+class MultiplayerClient {
+  -ip : String
+  -attack : int
+  -defense : int
+  +MultiplayerClient(ip : String, attack : int, defense : int)
+  +start() : void
+}
+
+class MultiplayerServer {
+  +start() : void
+  -readStats(text : String) : int[]
+}
+
+Item <|-- Weapon
+Item <|-- Vest
+Item <|-- Collectible
+Main ..> Game : utilise
+Game *-- "2" Character : personnages
+Game *-- Inventory
+Game *-- Shop
+Game ..> Enemy : crée / combat
+Game ..> MultiplayerClient : utilise
+Game ..> MultiplayerServer : utilise
+Inventory "1" o-- "0..*" Item : contient
+Character --> "0..1" Weapon : arme équipée
+Character --> "0..1" Vest : gilet équipé
+Shop ..> Inventory : achats / ventes
+MultiplayerClient ..> MultiplayerServer : TCP
+@enduml

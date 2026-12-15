@@ -1,94 +1,71 @@
-# JTA 6 -- SLICE CITY
+# JTA 6 – Slice City
 
-## Présentation
+**Présentation du projet**
 
-SLICE CITY est un jeu vidéo en Java jouable dans la console. Le joueur
-peut gérer ses personnages, utiliser un inventaire, acheter des
-équipements et explorer la ville. Le projet comprend également un mode
-de combat multijoueur.
+Ce projet a été réalisé dans le cadre du TP JTA 6. Le but est de développer un jeu en Java dans lequel le joueur découvre la ville de Slice City, gère ses personnages, achète des équipements et participe à des combats.
 
-## Fonctionnalités
+## Réalisé par
+- Oussama OUCHEFOUNE
+- Adam El Ouafi
 
--   Afficher et changer de personnage.
--   Consulter et gérer l'inventaire.
--   Acheter des objets dans la boutique.
--   Acheter et utiliser une voiture pour explorer.
--   Trouver des objets et de l'argent pendant l'exploration.
--   Combattre des ennemis.
--   Équiper des armes et des gilets de protection.
--   Jouer en mode multijoueur avec un serveur et un client.
+## Ce qu'il faut pour lancer le jeu
 
-## Technologies utilisées
+Pour utiliser le programme, il faut avoir installé :
+- Java JDK 8 ou une version plus récente.
+- Un terminal ou un environnement de développement comme Eclipse.
 
--   Java
--   Eclipse IDE
--   Programmation orientée objet
--   Communication réseau avec sockets Java pour le mode multijoueur
+## Compilation et exécution
 
-## Organisation du projet
+Depuis la racine du dépôt, se placer dans `JTA6`, puis exécuter :
 
-Les fichiers source se trouvent dans le dossier `src`.
+```bash
+cd JTA6
+mkdir -p bin
+javac -encoding UTF-8 -d bin src/jta6/*.java
+java -cp bin jta6.Main
+```
 
-  -----------------------------------------------------------------------
-  Classe                              Rôle
-  ----------------------------------- -----------------------------------
-  `Main`                              Point d'entrée du programme.
+Sous Windows, si le dossier `bin` n'existe pas encore, il est possible de le créer avec la commande `mkdir bin`.
 
-  `Game`                              Gère le déroulement du jeu, les
-                                      menus, l'exploration et les
-                                      combats.
+## Fonctionnement du jeu
 
-  `Character`                         Représente un personnage du jeu.
+Au début de la partie, le joueur dispose de deux personnages : Brandon et Maria. Chacun possède ses propres points de vie, ses capacités d'attaque et de défense ainsi que son niveau de compétence.
 
-  `Inventory`                         Gère l'argent, les objets, les
-                                      médicaments et les voitures.
+Pendant le jeu, il est possible de :
 
-  `Shop`                              Gère les achats et la vente
-                                      d'objets.
+- Consulter les informations des deux personnages.
+- Gérer son argent et les objets dans l'inventaire.
+- Acheter des armes, des gilets pare-balles, des médicaments et des voitures.
+- Explorer Slice City et découvrir différents événements.
+- Rencontrer des ennemis et participer à des combats au tour par tour.
+- Utiliser des médicaments pour récupérer des points de vie.
+- Changer de personnage pendant un combat.
+- Gagner de l'argent et récupérer des objets après une victoire.
+- Revendre les objets à collectionner dans la boutique.
+- Affronter un autre joueur grâce au mode multijoueur.
 
-  `Item`                              Classe de base des objets.
+## Comment jouer en multijoueur ?
 
-  `Weapon`                            Représente une arme.
+Le jeu propose également un mode PvP qui permet à deux joueurs de s'affronter en utilisant une connexion réseau.
 
-  `Vest`                              Représente un gilet de protection.
+Pour lancer une partie :
 
-  `Collectible`                       Représente un objet pouvant être
-                                      récupéré et vendu.
+1. Le premier joueur lance le jeu et choisit l'option 7, puis 1 pour démarrer le serveur.
+2. Le deuxième joueur lance le jeu et choisit l'option 7, puis 2 pour rejoindre la partie.
+3. Il saisit l'adresse IP de l'ordinateur qui héberge le serveur.
+4. Si les deux joueurs utilisent le même ordinateur, ils peuvent saisir `localhost`.
 
-  `Enemy`                             Représente un ennemi.
+La communication entre les deux joueurs utilise le protocole TCP sur le port 5000. Le serveur attend les deux connexions et organise le combat en alternant les tours.
 
-  `MultiplayerServer`                 Gère le serveur du mode
-                                      multijoueur.
+## Diagramme UML
 
-  `MultiplayerClient`                 Permet à un joueur de se connecter
-                                      au serveur.
-  -----------------------------------------------------------------------
+Le diagramme de classes UML amélioré est affiché ci-dessous. Le fichier image est inclus dans `docs/JTA6_UML_clair.png`.
 
-## Lancer le jeu dans Eclipse
+![Diagramme de classes UML amélioré de JTA 6 – Slice City](docs/JTA6_UML_clair.png)
 
-1.  Ouvrir Eclipse.
-2.  Sélectionner **File → Import**.
-3.  Choisir **General → Existing Projects into Workspace**.
-4.  Sélectionner le dossier du projet.
-5.  Cliquer sur **Finish**.
-6.  Ouvrir `src/Main.java`.
-7.  Faire un clic droit sur le fichier, puis choisir **Run As → Java
-    Application**.
+La version PlantUML modifiable est disponible dans `JTA6/UML.puml`.
 
-## Mode multijoueur
 
-Pour jouer en multijoueur, lancer le serveur depuis le menu du jeu, puis
-démarrer un deuxième client et le connecter à l'adresse du serveur. Les
-deux joueurs peuvent ensuite participer au combat à tour de rôle.
+## Utilisation de l'intelligence artificielle
 
-## Auteur
-
-Projet réalisé dans le cadre du TP de Java.
-
-## Diagramme de classes
-
-![Diagramme UML Java](docs/UML%20JAVA.png)
-
-## Note sur l’utilisation de l’IA
-
-J’ai utilisé une IA pour m’aider à créer la classe multijoueur.
+Une assistance par intelligence artificielle a été utilisée ponctuellement pour nous aider à relire le code, identifier certains problèmes et améliorer la documentation. Le développement, la compréhension et la vérification du projet restent sous notre responsabilité.

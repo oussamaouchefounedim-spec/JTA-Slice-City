@@ -1,6 +1,8 @@
+package jta6;
+
 public class Item{
-    protected String name;
-    protected int price;
+    protected final String name;
+    protected final int price;
 
     public Item(String name,int price){
         this.name=name;
@@ -9,4 +11,6 @@ public class Item{
 
     public String getName(){return name;}
     public int getPrice(){return price;}
+
+    public boolean equipTo(Character character) { return false; }
 }
