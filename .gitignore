@@ -1,0 +1,9 @@
+﻿# Java / Eclipse
+JTA6/bin/
+**/bin/
+*.class
+
+# IDE and local build files
+.metadata/
+build/
+target/
