@@ -29,6 +29,8 @@ class Character {
   -attack : int
   -defense : int
   -skill : int
+  -experience : int
+  -level : int
   -weapon : Weapon
   -vest : Vest
   +Character(name : String)
@@ -37,10 +39,13 @@ class Character {
   +getAttack() : int
   +getDefense() : int
   +getSkill() : int
+  +getExperience() : int
+  +getLevel() : int
+  +getExperienceToNextLevel() : int
   +isAlive() : boolean
   +loseLife(points : int) : void
   +heal(points : int) : void
-  +addSkill() : void
+  +addExperience(points : int) : int
   +equipWeapon(weapon : Weapon) : void
   +equipVest(vest : Vest) : void
   +show() : void

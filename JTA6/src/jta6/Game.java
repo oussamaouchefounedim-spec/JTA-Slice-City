@@ -5,6 +5,7 @@ import java.util.Random;
 
 @SuppressWarnings("java:S106") // La console est l'interface utilisateur du jeu.
 public class Game {
+    private static final int XP_PER_VICTORY = 50;
     private static final String CHOICE_PROMPT = "Choix: ";
     private static final String INVALID_CHOICE = "Choix incorrect.";
     private final Scanner clavier;
@@ -143,8 +144,15 @@ public class Game {
         if (enemy.getLife() <= 0) {
             System.out.println("Ennemi vaincu !");
             inventory.addMoney(50);
-            active.addSkill();
-            System.out.println("Recompense : 50$ et 1 point de competence.");
+            int levelsGained = active.addExperience(XP_PER_VICTORY);
+            System.out.println("Recompense : 50$ et " + XP_PER_VICTORY + " XP pour "
+                    + active.getName() + ".");
+            if (levelsGained > 0) {
+                System.out.println(active.getName() + " passe au niveau " + active.getLevel()
+                        + " ! Son attaque augmente.");
+            }
+            System.out.println(active.getExperience() + " XP au total, encore "
+                    + active.getExperienceToNextLevel() + " XP pour le prochain niveau.");
             grantReward();
         } else {
             System.out.println("Votre personnage est KO. Changez de personnage pour continuer.");

@@ -40,6 +40,7 @@ Pendant le jeu, il est possible de :
 - Utiliser des médicaments pour récupérer des points de vie.
 - Changer de personnage pendant un combat.
 - Gagner de l'argent et récupérer des objets après une victoire.
+- Gagner 50 XP après une victoire ; chaque tranche de 100 XP fait passer au niveau supérieur et augmente l'attaque.
 - Revendre les objets à collectionner dans la boutique.
 - Affronter un autre joueur grâce au mode multijoueur.
 
