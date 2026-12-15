@@ -84,3 +84,7 @@ deux joueurs peuvent ensuite participer au combat à tour de rôle.
 ## Auteur
 
 Projet réalisé dans le cadre du TP de Java.
+
+## Diagramme de classes
+
+![Diagramme UML Java](docs/UML%20JAVA.png)
