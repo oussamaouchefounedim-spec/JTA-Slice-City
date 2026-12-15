@@ -67,4 +67,8 @@ La version PlantUML modifiable est disponible dans `UML.puml`.
 
 ## Utilisation de l'intelligence artificielle
 
-Une assistance par intelligence artificielle a été utilisée ponctuellement pour nous aider à relire le code, identifier certains problèmes et améliorer la documentation. Le développement, la compréhension et la vérification du projet restent sous notre responsabilité.
+Durant la réalisation de ce projet, nous avons utilisé un outil d'intelligence artificielle comme support d'apprentissage, principalement pour mieux comprendre comment intégrer la communication réseau dans la programmation orientée objet (POO) avec Java.
+
+Nous nous sommes notamment aidés de cet outil pour comprendre le fonctionnement des connexions entre un client et un serveur, l'utilisation des sockets TCP et la manière d'organiser ces échanges dans des classes Java.
+
+L'objectif était de découvrir les méthodes permettant de mettre en place un mode multijoueur et de mieux comprendre les notions utilisées. L'IA nous a servi de guide et de source d'explication, tandis que nous avons adapté ces connaissances à notre projet Slice City.
